@@ -15,8 +15,7 @@ COPY . /app
 
 # Jalankan Composer Install untuk membuat folder vendor khusus PHP 8.4 Linux
 RUN composer install --no-dev --optimize-autoloader --no-interaction
-RUN PHP artisan migrate --seed--force --force
 # Memastikan izin folder storage dan cache aman untuk Laravel 13
 RUN chmod -R 777 /app/storage /app/bootstrap/cache
 
-CMD php artisan serve --host=0.0.0.0 --port=8080
+CMD php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8080
